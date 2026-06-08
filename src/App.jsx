@@ -1,16 +1,14 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { Layout } from './Layout';
-import { Home } from './Home';
-import { Services } from './Services';
-import { ServiceDetail } from './ServiceDetail';
-import { About } from './About';
-import { NotFound } from './NotFound';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import Home from "./components/Home";
+import Services from "./components/Services";
+import ServiceDetail from "./components/ServiceDetail";
+import About from "./components/About";
 
-export default function App() {
+function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Главный маршрут-обертка с шапкой (Layout) */}
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="services" element={<Services />} />
@@ -18,9 +16,9 @@ export default function App() {
           <Route path="about" element={<About />} />
         </Route>
         
-        {/* Страница 404 без общей шапки (согласно ТЗ, отображается отдельно) */}
-        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );
 }
+
+export default App;
